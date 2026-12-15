@@ -1,0 +1,308 @@
+{
+  "sheetsById": {
+    "Main Board": {
+      "staticOverrides": {
+        "byObject": {}
+      },
+      "sequence": {
+        "type": "PositionalSequence",
+        "length": 22,
+        "subUnitsPerUnit": 30,
+        "tracksByObject": {
+          "Camera & HUD": {
+            "trackIdByPropPath": {
+              "[\"x\"]": "cam_x",
+              "[\"y\"]": "cam_y",
+              "[\"zoom\"]": "cam_zoom",
+              "[\"activeStep\"]": "cam_activeStep"
+            },
+            "trackData": {
+              "cam_x": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera & HUD:[\"x\"]",
+                "keyframes": [
+                  { "id": "cx0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "cx1", "position": 1.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "cx2", "position": 2.2, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": -135 },
+                  { "id": "cx3", "position": 7.5, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": -135 },
+                  { "id": "cx4", "position": 8.9, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": -270 },
+                  { "id": "cx5", "position": 13.4, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": -270 },
+                  { "id": "cx6", "position": 15.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 410 },
+                  { "id": "cx7", "position": 22.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 410 }
+                ]
+              },
+              "cam_y": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera & HUD:[\"y\"]",
+                "keyframes": [
+                  { "id": "cy0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 12 },
+                  { "id": "cy1", "position": 1.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 12 },
+                  { "id": "cy2", "position": 2.2, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 486 },
+                  { "id": "cy3", "position": 3.5, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 486 },
+                  { "id": "cy4", "position": 4.3, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 524 },
+                  { "id": "cy5", "position": 7.5, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 524 },
+                  { "id": "cy6", "position": 8.9, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1020 },
+                  { "id": "cy7", "position": 13.4, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1020 },
+                  { "id": "cy8", "position": 15.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1020 },
+                  { "id": "cy9", "position": 22.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1020 }
+                ]
+              },
+              "cam_zoom": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera & HUD:[\"zoom\"]",
+                "keyframes": [
+                  { "id": "cz0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1.05 },
+                  { "id": "cz1", "position": 22.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1.05 }
+                ]
+              },
+              "cam_activeStep": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Camera & HUD:[\"activeStep\"]",
+                "keyframes": [
+                  { "id": "cs0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "cs1", "position": 8.05, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "cs2", "position": 8.35, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 },
+                  { "id": "cs3", "position": 22.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              }
+            }
+          },
+          "Stage 1: Blocklist": {
+            "trackIdByPropPath": {
+              "[\"pillEnter\"]": "s1_pill",
+              "[\"cardEnter\"]": "s1_card",
+              "[\"wordReveal\"]": "s1_word",
+              "[\"edgeDraw\"]": "s1_edge",
+              "[\"branchesEnter\"]": "s1_branches"
+            },
+            "trackData": {
+              "s1_pill": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 1: Blocklist:[\"pillEnter\"]",
+                "keyframes": [
+                  { "id": "s1p0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s1_card": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 1: Blocklist:[\"cardEnter\"]",
+                "keyframes": [
+                  { "id": "s1c0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s1_word": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 1: Blocklist:[\"wordReveal\"]",
+                "keyframes": [
+                  { "id": "s1w0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s1_edge": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 1: Blocklist:[\"edgeDraw\"]",
+                "keyframes": [
+                  { "id": "s1e0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s1_branches": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 1: Blocklist:[\"branchesEnter\"]",
+                "keyframes": [
+                  { "id": "s1b0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              }
+            }
+          },
+          "Stage 2: Watchlists": {
+            "trackIdByPropPath": {
+              "[\"transitEdge\"]": "s2_transit",
+              "[\"pillEnter\"]": "s2_pill",
+              "[\"cardEnter\"]": "s2_card",
+              "[\"wordReveal\"]": "s2_word",
+              "[\"edgeDraw\"]": "s2_edge",
+              "[\"branchesEnter\"]": "s2_branches",
+              "[\"leftBranchLight\"]": "s2_leftLight",
+              "[\"rightBranchLight\"]": "s2_rightLight"
+            },
+            "trackData": {
+              "s2_transit": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"transitEdge\"]",
+                "keyframes": [
+                  { "id": "s2t0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2t1", "position": 1.0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2t2", "position": 2.15, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s2_pill": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"pillEnter\"]",
+                "keyframes": [
+                  { "id": "s2p0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s2_card": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"cardEnter\"]",
+                "keyframes": [
+                  { "id": "s2c0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s2_word": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"wordReveal\"]",
+                "keyframes": [
+                  { "id": "s2w0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2w1", "position": 2.3, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2w2", "position": 3.4, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s2_edge": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"edgeDraw\"]",
+                "keyframes": [
+                  { "id": "s2e0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2e1", "position": 3.5, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2e2", "position": 4.15, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s2_branches": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"branchesEnter\"]",
+                "keyframes": [
+                  { "id": "s2b0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2b1", "position": 3.85, "connectedRight": true, "handles": [0.22, 1, 0.36, 1], "value": 0 },
+                  { "id": "s2b2", "position": 4.15, "connectedRight": true, "handles": [0.22, 1, 0.36, 1], "value": 1 }
+                ]
+              },
+              "s2_leftLight": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"leftBranchLight\"]",
+                "keyframes": [
+                  { "id": "s2ll0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2ll1", "position": 4.25, "connectedRight": true, "handles": [0.22, 1, 0.36, 1], "value": 0 },
+                  { "id": "s2ll2", "position": 4.55, "connectedRight": true, "handles": [0.22, 1, 0.36, 1], "value": 1 }
+                ]
+              },
+              "s2_rightLight": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 2: Watchlists:[\"rightBranchLight\"]",
+                "keyframes": [
+                  { "id": "s2rl0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s2rl1", "position": 4.75, "connectedRight": true, "handles": [0.22, 1, 0.36, 1], "value": 0 },
+                  { "id": "s2rl2", "position": 5.05, "connectedRight": true, "handles": [0.22, 1, 0.36, 1], "value": 1 }
+                ]
+              }
+            }
+          },
+          "Stage 3 & 4: Act Cards": {
+            "trackIdByPropPath": {
+              "[\"approvedEdge\"]": "s3_edge",
+              "[\"approvedEnter\"]": "s3_enter",
+              "[\"approvedCheck1\"]": "s3_c1",
+              "[\"approvedCheck2\"]": "s3_c2",
+              "[\"approvedCheck3\"]": "s3_c3",
+              "[\"flaggedEdge\"]": "s4_edge",
+              "[\"flaggedEnter\"]": "s4_enter",
+              "[\"flaggedCheck1\"]": "s4_c1",
+              "[\"flaggedCheck2\"]": "s4_c2",
+              "[\"flaggedCheck3\"]": "s4_c3"
+            },
+            "trackData": {
+              "s3_edge": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"approvedEdge\"]",
+                "keyframes": [
+                  { "id": "s3e0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s3e1", "position": 7.5, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s3e2", "position": 8.75, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s3_enter": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"approvedEnter\"]",
+                "keyframes": [
+                  { "id": "s3n0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s3_c1": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"approvedCheck1\"]",
+                "keyframes": [
+                  { "id": "s3c1_0", "position": 0, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s3c1_1", "position": 10.1, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s3c1_2", "position": 10.32, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 1 }
+                ]
+              },
+              "s3_c2": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"approvedCheck2\"]",
+                "keyframes": [
+                  { "id": "s3c2_0", "position": 0, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s3c2_1", "position": 10.7, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s3c2_2", "position": 10.92, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 1 }
+                ]
+              },
+              "s3_c3": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"approvedCheck3\"]",
+                "keyframes": [
+                  { "id": "s3c3_0", "position": 0, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s3c3_1", "position": 11.3, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s3c3_2", "position": 11.52, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 1 }
+                ]
+              },
+              "s4_edge": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"flaggedEdge\"]",
+                "keyframes": [
+                  { "id": "s4e0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s4e1", "position": 13.4, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 0 },
+                  { "id": "s4e2", "position": 14.85, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s4_enter": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"flaggedEnter\"]",
+                "keyframes": [
+                  { "id": "s4n0", "position": 0, "connectedRight": true, "handles": [0.65, 0, 0.35, 1], "value": 1 }
+                ]
+              },
+              "s4_c1": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"flaggedCheck1\"]",
+                "keyframes": [
+                  { "id": "s4c1_0", "position": 0, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s4c1_1", "position": 15.8, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s4c1_2", "position": 16.02, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 1 }
+                ]
+              },
+              "s4_c2": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"flaggedCheck2\"]",
+                "keyframes": [
+                  { "id": "s4c2_0", "position": 0, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s4c2_1", "position": 16.4, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s4c2_2", "position": 16.62, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 1 }
+                ]
+              },
+              "s4_c3": {
+                "type": "BasicKeyframedTrack",
+                "__debugName": "Stage 3 & 4: Act Cards:[\"flaggedCheck3\"]",
+                "keyframes": [
+                  { "id": "s4c3_0", "position": 0, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s4c3_1", "position": 17.2, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 0 },
+                  { "id": "s4c3_2", "position": 17.42, "connectedRight": true, "handles": [0.2, 0.8, 0.2, 1], "value": 1 }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitionVersion": "0.4.0",
+  "revisionHistory": [
+    "kyc-flow-v3-reference-1to1"
+  ]
+}

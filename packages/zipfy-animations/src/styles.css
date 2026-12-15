@@ -1,0 +1,367 @@
+@import '@xyflow/react/dist/style.css';
+
+/* ── Case FX Responsive Container ────────────────────────────────────────── */
+.zipfy-casefx-root {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 20px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zipfy-casefx-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  transform-origin: top left;
+}
+
+/* ── Persona KYC Workflow (Scoped, zero global CSS leaks) ────────────────── */
+.zipfy-kyc-shell {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+.zipfy-kyc-shell *,
+.zipfy-kyc-shell *::before,
+.zipfy-kyc-shell *::after {
+  box-sizing: border-box;
+}
+
+.zipfy-kyc-steps-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6e748c;
+  user-select: none;
+}
+
+.zipfy-kyc-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  color: #6e748c;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.zipfy-kyc-step-item--active {
+  color: #181b2c;
+  font-weight: 600;
+}
+
+.zipfy-kyc-step-num {
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.zipfy-kyc-step-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #555eeb;
+  border-radius: 2px;
+  will-change: transform, width;
+}
+
+.zipfy-kyc-board {
+  width: 100%;
+  height: 580px;
+  background: #9ea8ff;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 24px 60px -12px rgba(48, 54, 130, 0.22),
+    0 4px 16px rgba(20, 24, 60, 0.06);
+}
+
+.zipfy-kyc-bottom-mist {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 32px;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+}
+
+.zipfy-kyc-board .react-flow {
+  background: transparent;
+}
+
+.zipfy-kyc-board .react-flow__edges {
+  z-index: 0 !important;
+}
+
+.zipfy-kyc-board .react-flow__nodes {
+  z-index: 1 !important;
+}
+
+.zipfy-kyc-hidden-handle {
+  opacity: 0 !important;
+  pointer-events: none;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+}
+
+.zipfy-kyc-hidden-handle.react-flow__handle-top {
+  top: 0 !important;
+  transform: translate(-50%, 0) !important;
+}
+
+.zipfy-kyc-hidden-handle.react-flow__handle-bottom {
+  bottom: 0 !important;
+  transform: translate(-50%, 0) !important;
+}
+
+.zipfy-kyc-pill {
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.32);
+  color: #1e2238;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  line-height: 1.3;
+}
+
+.zipfy-kyc-cond-shell {
+  width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.zipfy-kyc-cond-card {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 22px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(42, 48, 128, 0.16);
+  white-space: nowrap;
+}
+
+.zipfy-kyc-op-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #dfe2ff;
+  color: #1f243d;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.zipfy-kyc-cond-token {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1e2238;
+  letter-spacing: -0.01em;
+  margin: 0 12px;
+}
+
+.zipfy-kyc-cond-token--mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 14.5px;
+}
+
+.zipfy-kyc-word-slot {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.zipfy-kyc-word-slot .zipfy-kyc-cond-token {
+  margin: 0;
+}
+
+.zipfy-kyc-branch-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 196px;
+  padding: 13px 18px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(42, 48, 128, 0.14);
+}
+
+.zipfy-kyc-branch-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.zipfy-kyc-branch-icon--continue {
+  background: #24c57e;
+}
+
+.zipfy-kyc-branch-icon--decline {
+  background: #d96c9c;
+}
+
+.zipfy-kyc-branch-icon--flag {
+  background: #ffaa1d;
+}
+
+.zipfy-kyc-branch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.zipfy-kyc-branch-line1 {
+  font-weight: 400;
+  color: #3a3f58;
+}
+
+.zipfy-kyc-branch-line2 {
+  color: #141829;
+}
+
+.zipfy-kyc-branch-line2 strong {
+  font-weight: 700;
+  color: #141829;
+}
+
+.zipfy-kyc-act-card {
+  width: 356px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 16px 36px rgba(42, 48, 128, 0.18);
+}
+
+.zipfy-kyc-act-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zipfy-kyc-act-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.zipfy-kyc-act-badge--approved {
+  background: #24c57e;
+}
+
+.zipfy-kyc-act-badge--flagged {
+  background: #ffaa1d;
+}
+
+.zipfy-kyc-act-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #141829;
+}
+
+.zipfy-kyc-act-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zipfy-kyc-act-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zipfy-kyc-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.zipfy-kyc-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #555eeb;
+  flex-shrink: 0;
+}
+
+.zipfy-kyc-row-label {
+  font-size: 14px;
+  font-weight: 450;
+  color: #1e2238;
+}
+
+.zipfy-kyc-row-status {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.zipfy-kyc-row-placeholder {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #eceef8;
+}
+
+.zipfy-kyc-row-check {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #24c57e;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}

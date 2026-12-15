@@ -1,0 +1,14 @@
+# Ignore everything in the workspace except the embeddable animation components package
+/*
+
+!/.gitignore
+!/packages/
+
+/packages/*
+!/packages/zipfy-animations/
+
+# Ignore dependencies and build output inside the package
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+.DS_Store

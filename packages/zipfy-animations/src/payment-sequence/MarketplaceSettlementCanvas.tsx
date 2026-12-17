@@ -746,24 +746,24 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           </div>
         </div>
 
-        <div style={{ borderTop: '1px solid #F3F2EE', paddingTop: 10, position: 'relative' }}>
-          <div style={{ fontSize: 11.5, fontWeight: 600, color: '#57554F', marginBottom: 7 }}>
+        <div style={{ borderTop: '1px solid #F3F2EE', paddingTop: 8, position: 'relative' }}>
+          <div style={{ fontSize: 11, fontWeight: 600, color: '#57554F', marginBottom: 5 }}>
             Distribute the funds of
           </div>
           <div
             style={{
               border: '1px solid #EAE9E4',
-              borderRadius: 8,
-              padding: '7px 10px',
-              marginBottom: 9,
+              borderRadius: 7,
+              padding: '5px 10px',
+              marginBottom: 6,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
             }}
           >
             <div>
-              <div style={{ fontSize: 11.5, fontWeight: 600 }}>Revenue</div>
-              <div style={{ color: '#787772', fontSize: 10.5, fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: 11, fontWeight: 600 }}>Revenue</div>
+              <div style={{ color: '#787772', fontSize: 10, fontVariantNumeric: 'tabular-nums' }}>
                 {formatMoney(params.invoiceAmount)} / Invoice #INV-2048
               </div>
             </div>
@@ -772,16 +772,18 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
 
           <svg
             width={320}
-            height={92}
-            style={{ position: 'absolute', left: 12, bottom: 8, pointerEvents: 'none' }}
+            height={102}
+            style={{ position: 'absolute', left: 12, bottom: 4, pointerEvents: 'none' }}
           >
-            <path d="M 8 0 V 66 Q 8 72 14 72 H 26" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
-            <path d="M 8 20 Q 8 26 14 26 H 26" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
-            <path d="M 102 26 H 116" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
-            <path d="M 102 72 H 116" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
+            <path d="M 8 0 V 79 Q 8 85 14 85 H 26" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
+            <path d="M 8 10 Q 8 16 14 16 H 26" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
+            <path d="M 8 44 Q 8 50 14 50 H 26" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
+            <path d="M 102 16 H 116" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
+            <path d="M 102 50 H 116" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
+            <path d="M 102 85 H 116" fill="none" stroke="#C9C7BF" strokeWidth={1.3} />
           </svg>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingLeft: 38 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5, paddingLeft: 38 }}>
             {[
               {
                 pct: 'Usage-based',
@@ -793,19 +795,24 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
                 name: 'Taxes',
                 detail: `${formatMoney(math.taxAmount)} / Savings ••9012`,
               },
+              {
+                pct: `${params.platformFeePct} %`,
+                name: 'Platform Fee',
+                detail: `${formatMoney(math.platformFeeAmount)} / Retained`,
+              },
             ].map((item) => (
               <div key={item.name} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <div
                   style={{
                     width: 76,
-                    height: 34,
-                    borderRadius: 7,
+                    height: 29,
+                    borderRadius: 6,
                     border: '1px solid #EAE9E4',
                     backgroundColor: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: 10.5,
+                    fontSize: 10,
                     fontWeight: 600,
                     fontVariantNumeric: 'tabular-nums',
                     flexShrink: 0,
@@ -817,8 +824,8 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
                   style={{
                     flex: 1,
                     border: '1px solid #EAE9E4',
-                    borderRadius: 8,
-                    padding: '6px 10px',
+                    borderRadius: 7,
+                    padding: '4px 9px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -826,8 +833,8 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: 11.5, fontWeight: 600 }}>{item.name}</div>
-                    <div style={{ fontSize: 10, color: '#787772', fontVariantNumeric: 'tabular-nums' }}>
+                    <div style={{ fontSize: 11, fontWeight: 600, lineHeight: 1.2 }}>{item.name}</div>
+                    <div style={{ fontSize: 9.5, color: '#787772', fontVariantNumeric: 'tabular-nums', lineHeight: 1.2 }}>
                       {item.detail}
                     </div>
                   </div>

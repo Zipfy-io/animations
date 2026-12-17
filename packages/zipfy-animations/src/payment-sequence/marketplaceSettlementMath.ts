@@ -29,7 +29,7 @@ export interface MarketplaceSettlementResult {
 
 export const DEFAULT_MARKETPLACE_SETTLEMENT_PARAMS: MarketplaceSettlementParams = {
   openingBalance: 100000.0,
-  invoiceAmount: 12464.0,
+  invoiceAmount: 12312.5,
   taxRatePct: 15,
   platformFeePct: 5,
   usageCosts: {

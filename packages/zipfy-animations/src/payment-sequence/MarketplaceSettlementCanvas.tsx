@@ -412,7 +412,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           p2={[474, 332]}
           p3={[524, 332]}
           drawProgress={s1Wire}
-          color="#24C57E"
+          color="#0052FF"
         />
 
         <MoneyBezierWire
@@ -446,7 +446,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           p2={[966, 194]}
           p3={[1016, 194]}
           drawProgress={s4Wire}
-          color="#24C57E"
+          color="#0052FF"
         />
         <MoneyBezierWire
           p0={[916, 352]}
@@ -465,16 +465,16 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           color="#3867F4"
         />
 
-        <PortSocket cx={424} cy={256} active={s1Wire > 0.1} color="#24C57E" />
-        <PortSocket cx={524} cy={332} active={s1Wire > 0.85} color="#24C57E" />
+        <PortSocket cx={424} cy={256} active={s1Wire > 0.1} color="#0052FF" />
+        <PortSocket cx={524} cy={332} active={s1Wire > 0.85} color="#0052FF" />
 
         <PortSocket cx={720} cy={594} active={s2Wire[1] > 0.1} color="#181816" />
         <PortSocket cx={594} cy={650} active={s2Wire[0] > 0.85} color="#3867F4" />
         <PortSocket cx={720} cy={650} active={s2Wire[1] > 0.85} color="#181816" />
         <PortSocket cx={846} cy={650} active={s2Wire[2] > 0.85} color="#F97316" />
 
-        <PortSocket cx={916} cy={306} active={s4Wire > 0.1} color="#24C57E" />
-        <PortSocket cx={1016} cy={194} active={s4Wire > 0.85} color="#24C57E" />
+        <PortSocket cx={916} cy={306} active={s4Wire > 0.1} color="#0052FF" />
+        <PortSocket cx={1016} cy={194} active={s4Wire > 0.85} color="#0052FF" />
 
         <PortSocket cx={916} cy={352} active={s3TaxWire > 0.1} color="#FFAA1D" />
         <PortSocket cx={1016} cy={386} active={s3TaxWire > 0.85} color="#FFAA1D" />
@@ -495,7 +495,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           p2={[474, 332]}
           p3={[524, 332]}
           packetProgress={s1Packet}
-          color="#24C57E"
+          color="#0052FF"
           amountLabel={`+${formatMoney(params.invoiceAmount)}`}
         />
         <MoneyPacket
@@ -549,7 +549,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           p2={[966, 194]}
           p3={[1016, 194]}
           packetProgress={s4Packet}
-          color="#24C57E"
+          color="#0052FF"
           amountLabel={`-${formatMoney(math.netCustomerPayout)}`}
         />
       </svg>
@@ -563,7 +563,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           top: 108,
           width: 364,
           height: 296,
-          borderColor: s1Wire > 0.2 ? '#24C57E' : '#EAE9E4',
+          borderColor: s1Wire > 0.2 ? '#0052FF' : '#EAE9E4',
           padding: '16px 18px 14px',
           display: 'flex',
           flexDirection: 'column',
@@ -619,12 +619,12 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
             <span style={{ color: '#787772' }}>$12,500.00</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: '#262624' }}>FX conversion &amp; fee (0.5%):</span>
-            <span style={{ color: '#787772' }}>$62.50</span>
+            <span style={{ color: '#262624' }}>FX conversion &amp; fee (1.5%):</span>
+            <span style={{ color: '#787772' }}>$187.50</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ color: '#262624' }}>Net settled to balance:</span>
-            <span style={{ color: '#249E5B', fontWeight: 600 }}>$12,437.50</span>
+            <span style={{ color: '#0052FF', fontWeight: 600 }}>{formatMoney(params.invoiceAmount)}</span>
           </div>
         </div>
 
@@ -654,7 +654,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: 8.5, fontWeight: 600, color: '#262624' }}>US INVOICE #2048</span>
-              <span style={{ fontSize: 7.5, fontWeight: 500, color: '#249E5B' }}>ACH Ready</span>
+              <span style={{ fontSize: 7.5, fontWeight: 500, color: '#0052FF' }}>ACH Ready</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -844,7 +844,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           top: 108,
           width: 392,
           height: 486,
-          borderColor: s4Fill > 0.9 ? '#24C57E' : '#EAE9E4',
+          borderColor: s4Fill > 0.9 ? '#0052FF' : '#EAE9E4',
           padding: '18px 20px',
           display: 'flex',
           flexDirection: 'column',
@@ -920,7 +920,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
               k: 'Incoming Invoice',
               mono: false,
               v: `+${formatMoney(params.invoiceAmount * s1Credit)}`,
-              color: '#249E5B',
+              color: '#0052FF',
               ready: s1Credit > 0.05,
               bold: true,
             },
@@ -958,7 +958,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
               k: 'Net Settled',
               mono: false,
               v: formatMoney(math.netCustomerPayout * s4Fill),
-              color: '#249E5B',
+              color: '#0052FF',
               ready: s4Fill > 0.05,
               bold: true,
               dividerTop: true,
@@ -1003,7 +1003,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
             alignItems: 'center',
             gap: 6,
             fontSize: 11.5,
-            color: settledCount === 3 ? '#249E5B' : '#787772',
+            color: settledCount === 3 ? '#0052FF' : '#787772',
             fontWeight: 500,
           }}
         >
@@ -1012,7 +1012,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
               width: 6.5,
               height: 6.5,
               borderRadius: 9999,
-              backgroundColor: settledCount === 3 ? '#24C57E' : '#C5C2B8',
+              backgroundColor: settledCount === 3 ? '#0052FF' : '#C5C2B8',
             }}
           />
           {settledCount} of 3 accounts settled
@@ -1089,7 +1089,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           top: 108,
           width: 364,
           height: 172,
-          borderColor: s4Fill > 0.9 ? '#24C57E' : '#EAE9E4',
+          borderColor: s4Fill > 0.9 ? '#0052FF' : '#EAE9E4',
           padding: '16px 18px',
           display: 'flex',
           flexDirection: 'column',
@@ -1099,7 +1099,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 28, height: 28, borderRadius: 7, backgroundColor: '#F4F3EE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <UsersIcon color={s4Fill > 0.9 ? '#249E5B' : '#57554F'} />
+            <UsersIcon color={s4Fill > 0.9 ? '#0052FF' : '#57554F'} />
           </div>
           <span style={{ fontSize: 14, fontWeight: 600 }}>Customer Payout Account</span>
         </div>
@@ -1115,7 +1115,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
 
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: '#787772', borderTop: '1px solid #F3F2EE', paddingTop: 8 }}>
           <span>USD Checking ••7150</span>
-          <span style={{ color: s4Fill > 0.9 ? '#249E5B' : '#787772', fontWeight: 600 }}>
+          <span style={{ color: s4Fill > 0.9 ? '#0052FF' : '#787772', fontWeight: 600 }}>
             Status: {s4Fill > 0.9 ? 'Distributed' : s4Wire > 0.2 ? 'Wiring...' : 'Pending'}
           </span>
         </div>

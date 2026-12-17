@@ -609,8 +609,8 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: 5,
-            fontSize: 13,
+            gap: 3.5,
+            fontSize: 12.5,
             fontVariantNumeric: 'tabular-nums',
           }}
         >
@@ -619,8 +619,12 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
             <span style={{ color: '#787772' }}>$12,500.00</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: '#262624' }}>FX conversion &amp; fee (1.5%):</span>
-            <span style={{ color: '#787772' }}>$187.50</span>
+            <span style={{ color: '#262624' }}>Zipfy fee (0.79%):</span>
+            <span style={{ color: '#787772' }}>$98.75</span>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <span style={{ color: '#262624' }}>Exchange fees (0.81%):</span>
+            <span style={{ color: '#787772' }}>$101.25</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ color: '#262624' }}>Net settled to balance:</span>
@@ -632,7 +636,7 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           style={{
             backgroundColor: '#F6F5F2',
             borderRadius: 9,
-            height: 80,
+            height: 66,
             overflow: 'hidden',
             display: 'flex',
             alignItems: 'flex-end',
@@ -642,11 +646,11 @@ export const MarketplaceSettlementCanvas: React.FC<MarketplaceSettlementCanvasPr
           <div
             style={{
               width: 190,
-              height: 68,
+              height: 56,
               backgroundColor: '#FFFFFF',
               borderRadius: '7px 7px 0 0',
               boxShadow: '0 -2px 8px rgba(0, 0, 0, 0.04)',
-              padding: '9px 12px',
+              padding: '7px 12px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',

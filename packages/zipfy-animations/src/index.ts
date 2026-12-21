@@ -25,3 +25,24 @@ export {
   type MarketplaceSettlementResult,
   type MarketplaceUsageCosts,
 } from './payment-sequence/marketplaceSettlementMath';
+
+export { InternationalInvoiceShowcase } from './international-invoice/InternationalInvoiceShowcase';
+export {
+  SchemaToWiseMorph,
+  type SchemaToWiseMorphProps,
+} from './international-invoice/SchemaToWiseMorph';
+export { THEMES, type ThemePreset } from './international-invoice/themes';
+export {
+  CURRENCY_SYMBOLS,
+  FX_RATES_TO_BRL,
+  PAYMENT_RAILS,
+  calculateFxSettlement,
+  invertBrlToSourceAmount,
+  type DemoStep,
+  type FxSettlementBreakdown,
+  type InvoiceFormState,
+  type PaymentRailId,
+  type SourceCurrency,
+  type ThemeId,
+  type ThemeLayout,
+} from './international-invoice/types';

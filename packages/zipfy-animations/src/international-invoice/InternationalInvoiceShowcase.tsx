@@ -7,6 +7,8 @@ import {
 } from 'framer-motion';
 import { InvoiceFormState, ThemeId } from './types';
 import { THEMES } from './themes';
+import { CompilationPipelineView } from './CompilationPipelineView';
+import { DashboardView } from './DashboardView';
 import {
   Screen1FxCalculator,
   Screen2InvoiceDetails,
@@ -14,7 +16,24 @@ import {
   Screen4Confirmation,
 } from './Screens';
 
-type ShowcaseStage = 'schema' | 'fx' | 'expand' | 'customize';
+export type ShowcaseStage =
+  | 'schema'
+  | 'fx'
+  | 'expand'
+  | 'customize'
+  | 'dashboard'
+  | 'compile';
+
+export interface InternationalInvoiceShowcaseProps {
+  /** Initial stage to render on mount (defaults to `'schema'`) */
+  initialStage?: ShowcaseStage;
+  /** Whether automated cursor/pipeline playback starts automatically (defaults to `true`) */
+  autoPlay?: boolean;
+  /** Fired once the compilation pipeline finishes Step 4 (`<ZipfyInvoices/>`) */
+  onComplete?: () => void;
+  /** Optional wrapper classes for host layout integration */
+  className?: string;
+}
 type BlurPhase = 'idle' | 'in' | 'out';
 
 const INITIAL_FORM: InvoiceFormState = {
@@ -46,6 +65,13 @@ const SPRING_UNFOLD = {
   stiffness: 120,
   damping: 24,
   mass: 1.1,
+};
+
+const MERGED_CARD_SPRING = {
+  type: 'spring' as const,
+  stiffness: 190,
+  damping: 26,
+  mass: 0.95,
 };
 
 const ENTER_EASE = [0.22, 1, 0.36, 1] as const;
@@ -82,8 +108,15 @@ const STEP_HEADERS: readonly StepHeaderMeta[] = [
 // Card edge X positions for Zipfy 6px endpoint dots (336w cards + 16px gaps = 1392px)
 const CONNECTOR_DOT_POSITIONS = [336, 352, 688, 704, 1040, 1056] as const;
 
-export const InternationalInvoiceShowcase: React.FC = () => {
-  const [stage, setStage] = useState<ShowcaseStage>('schema');
+export const InternationalInvoiceShowcase: React.FC<
+  InternationalInvoiceShowcaseProps
+> = ({
+  initialStage = 'schema',
+  autoPlay = true,
+  onComplete,
+  className = '',
+}) => {
+  const [stage, setStage] = useState<ShowcaseStage>(initialStage);
   const [activeSingleScreen, setActiveSingleScreen] = useState(0);
   const [selectedThemeId, setSelectedThemeId] =
     useState<ThemeId>('zipfy-default');
@@ -97,6 +130,8 @@ export const InternationalInvoiceShowcase: React.FC = () => {
   const blurTimersRef = useRef<number[]>([]);
 
   const isExpanded = stage === 'expand' || stage === 'customize';
+  const isDashboard = stage === 'dashboard';
+  const isCompile = stage === 'compile';
   const activeCardTheme =
     THEMES.find(
       (t) => t.id === (stage === 'customize' ? appliedThemeId : 'zipfy-default'),
@@ -305,6 +340,50 @@ export const InternationalInvoiceShowcase: React.FC = () => {
     </div>
   );
 
+  const renderMergedCard = () => (
+    <div
+      data-theme={activeCardTheme.id}
+      className="group zipfy-invoice-card flex h-full w-full flex-col justify-between overflow-hidden border p-5"
+      style={{
+        ...activeCardTheme.vars,
+        ...cardBlurStyle,
+        backgroundColor: 'var(--card-bg)',
+        borderColor: 'var(--card-border)',
+        borderRadius: 'var(--card-radius)',
+        boxShadow: 'var(--card-shadow)',
+      }}
+    >
+      {slot1ViewKey === 'morph' ? (
+        <div className="min-h-0 flex-1">{renderSlot1Body()}</div>
+      ) : (
+        <>
+          {renderCardHeader(slot1HeaderMeta)}
+          <div className="min-h-0 flex-1">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={slot1ViewKey}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.24, ease: ENTER_EASE },
+                }}
+                exit={{
+                  opacity: 0,
+                  y: -10,
+                  transition: { duration: 0.16, ease: 'easeIn' },
+                }}
+                className="h-full w-full"
+              >
+                {renderSlot1Body()}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </>
+      )}
+    </div>
+  );
+
   return (
     /* HOST SESSION: Permanently locked clean neutral Light Zipfy canvas (#FAFAFA) — never blurs */
     <div
@@ -314,7 +393,7 @@ export const InternationalInvoiceShowcase: React.FC = () => {
           'linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px)',
         backgroundSize: '48px 48px',
       }}
-      className="flex min-h-screen w-full flex-col justify-between px-4 py-8 text-[#0F172A]"
+      className={`flex w-full flex-col justify-between overflow-hidden px-4 py-8 text-[#0F172A] ${className}`}
     >
       <div>
         {/* Top Stage Controls — Permanently Light Zipfy Host Style (#2563EB active pill) */}
@@ -329,6 +408,8 @@ export const InternationalInvoiceShowcase: React.FC = () => {
                 { id: 'fx', label: '1. Transmorph' },
                 { id: 'expand', label: '2. Expand (4 Screens)' },
                 { id: 'customize', label: '3. Clerk Theme Styles' },
+                { id: 'dashboard', label: '4. Dashboard' },
+                { id: 'compile', label: '5. Compile Pipeline' },
               ] as { id: ShowcaseStage; label: string }[]
             ).map((item) => {
               const active = stage === item.id;
@@ -339,6 +420,19 @@ export const InternationalInvoiceShowcase: React.FC = () => {
                   onClick={() => {
                     if (item.id === 'schema' || item.id === 'fx') {
                       setActiveSingleScreen(0);
+                    }
+                    if (item.id === 'dashboard') {
+                      setForm((prev) => ({
+                        ...prev,
+                        autoTaxMode: prev.autoTaxMode ?? 'control',
+                        taxRate: prev.taxRate ?? 0.15,
+                      }));
+                    } else {
+                      setForm((prev) => ({
+                        ...prev,
+                        autoTaxMode: undefined,
+                        taxRate: undefined,
+                      }));
                     }
                     setStage(item.id);
                   }}
@@ -400,163 +494,155 @@ export const InternationalInvoiceShowcase: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Stage: Left-to-Right Unfolding ([1] -> [2] -> [3] -> [4]) */}
+      {/* Main Stage: Left-to-Right Unfolding ([1] -> [2] -> [3] -> [4]) or Split-Pane Dashboard */}
       <LayoutGroup>
-        <div className="w-full overflow-x-auto py-4 min-[1400px]:overflow-x-visible">
-          <div
-            className={`relative mx-auto flex min-h-[504px] items-center justify-center gap-4 min-[1400px]:w-[1392px] ${
-              isExpanded ? 'w-[1392px]' : 'w-full'
-            }`}
-          >
-            {/* Zipfy Settlement Connector Line (left-to-right, 1.5px #3B82F6 @ 45% + 6px #2563EB edge dots) */}
-            <AnimatePresence>
-              {isExpanded && (
-                <>
-                  <motion.div
-                    key="connector-line"
-                    aria-hidden="true"
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    animate={{
-                      scaleX: 1,
-                      opacity: 0.45,
-                      transition: { duration: 1.15, ease: ENTER_EASE },
-                    }}
-                    exit={{
-                      scaleX: 0,
-                      opacity: 0,
-                      transition: { duration: 0.25, ease: 'easeIn' },
-                    }}
-                    className="pointer-events-none absolute left-[168px] right-[168px] top-1/2 z-0 h-[1.5px] -translate-y-1/2 rounded-full bg-[#3B82F6]"
-                    style={{ originX: 0, transformOrigin: 'left center' }}
-                  />
-
-                  {CONNECTOR_DOT_POSITIONS.map((dotX, idx) => (
-                    <motion.span
-                      key={dotX}
-                      aria-hidden="true"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{
-                        scale: 1,
-                        opacity: 1,
-                        transition: {
-                          duration: 0.28,
-                          delay: 0.2 + Math.floor(idx / 2) * 0.16,
-                          ease: ENTER_EASE,
-                        },
-                      }}
-                      exit={{
-                        scale: 0,
-                        opacity: 0,
-                        transition: { duration: 0.15 },
-                      }}
-                      className="pointer-events-none absolute top-1/2 z-50 h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2563EB]"
-                      style={{ left: `${dotX}px` }}
-                    />
-                  ))}
-                </>
-              )}
-            </AnimatePresence>
-
-            {/* SLOT 1 (Far-Left Anchor, z-40): Glides smoothly center -> leftmost slot */}
+        <AnimatePresence mode="popLayout" initial={false}>
+          {isCompile ? (
+            <div key="compile-stage" className="w-full py-2">
+              <CompilationPipelineView
+                autoPlay={autoPlay}
+                onComplete={onComplete}
+                onBackToDashboard={() => setStage('dashboard')}
+              />
+            </div>
+          ) : isDashboard ? (
+            <div key="dashboard-stage" className="w-full py-2">
+              <DashboardView
+                form={form}
+                setForm={setForm}
+                activeCardTheme={activeCardTheme}
+                renderMergedCard={renderMergedCard}
+                autoPlay={autoPlay}
+                onEnterCompile={() => setStage('compile')}
+              />
+            </div>
+          ) : (
             <motion.div
-              layout="position"
-              animate={card1PulseControls}
-              transition={{ layout: SPRING_UNFOLD }}
-              className="relative z-40 h-[480px] w-[336px] shrink-0"
+              key="showcase-stage"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.22 } }}
+              exit={{ opacity: 0, transition: { duration: 0.18 } }}
+              className="w-full overflow-x-auto py-4 min-[1400px]:overflow-x-visible"
             >
               <div
-                data-theme={activeCardTheme.id}
-                className="group zipfy-invoice-card flex h-full w-full flex-col justify-between overflow-hidden border p-5"
-                style={{
-                  ...activeCardTheme.vars,
-                  ...cardBlurStyle,
-                  backgroundColor: 'var(--card-bg)',
-                  borderColor: 'var(--card-border)',
-                  borderRadius: 'var(--card-radius)',
-                  boxShadow: 'var(--card-shadow)',
-                }}
+                className={`relative mx-auto flex min-h-[504px] items-center justify-center gap-4 min-[1400px]:w-[1392px] ${
+                  isExpanded ? 'w-[1392px]' : 'w-full'
+                }`}
               >
-                {slot1ViewKey === 'morph' ? (
-                  <div className="min-h-0 flex-1">{renderSlot1Body()}</div>
-                ) : (
-                  <>
-                    {renderCardHeader(slot1HeaderMeta)}
-                    <div className="min-h-0 flex-1">
-                      <AnimatePresence mode="wait" initial={false}>
+                {/* Zipfy Settlement Connector Line (left-to-right, 1.5px #3B82F6 @ 45% + 6px #2563EB edge dots) */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <>
+                      <motion.div
+                        key="connector-line"
+                        aria-hidden="true"
+                        initial={{ scaleX: 0, opacity: 0 }}
+                        animate={{
+                          scaleX: 1,
+                          opacity: 0.45,
+                          transition: { duration: 1.15, ease: ENTER_EASE },
+                        }}
+                        exit={{
+                          scaleX: 0,
+                          opacity: 0,
+                          transition: { duration: 0.25, ease: 'easeIn' },
+                        }}
+                        className="pointer-events-none absolute left-[168px] right-[168px] top-1/2 z-0 h-[1.5px] -translate-y-1/2 rounded-full bg-[#3B82F6]"
+                        style={{ originX: 0, transformOrigin: 'left center' }}
+                      />
+
+                      {CONNECTOR_DOT_POSITIONS.map((dotX, idx) => (
+                        <motion.span
+                          key={dotX}
+                          aria-hidden="true"
+                          initial={{ scale: 0, opacity: 0 }}
+                          animate={{
+                            scale: 1,
+                            opacity: 1,
+                            transition: {
+                              duration: 0.28,
+                              delay: 0.2 + Math.floor(idx / 2) * 0.16,
+                              ease: ENTER_EASE,
+                            },
+                          }}
+                          exit={{
+                            scale: 0,
+                            opacity: 0,
+                            transition: { duration: 0.15 },
+                          }}
+                          className="pointer-events-none absolute top-1/2 z-50 h-[6px] w-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2563EB]"
+                          style={{ left: `${dotX}px` }}
+                        />
+                      ))}
+                    </>
+                  )}
+                </AnimatePresence>
+
+                {/* SLOT 1 (Far-Left Anchor, z-40): Glides smoothly center -> leftmost slot -> Dashboard Right Canvas */}
+                <motion.div
+                  layout="position"
+                  layoutId="merged-invoice-component"
+                  animate={card1PulseControls}
+                  transition={{
+                    layout: isExpanded ? SPRING_UNFOLD : MERGED_CARD_SPRING,
+                  }}
+                  className="relative z-40 h-[480px] w-[336px] shrink-0"
+                >
+                  {renderMergedCard()}
+                </motion.div>
+
+                {/* SLOTS 2–4: Unfold smoothly left-to-right from underneath Step 1 (z-30, z-20, z-10) */}
+                <AnimatePresence mode="popLayout">
+                  {isExpanded &&
+                    secondaryCards.map((card, idx) => {
+                      const zClass =
+                        idx === 0 ? 'z-30' : idx === 1 ? 'z-20' : 'z-10';
+                      return (
                         <motion.div
-                          key={slot1ViewKey}
-                          initial={{ opacity: 0, y: 12 }}
+                          key={card.id}
+                          layout="position"
+                          initial={{ opacity: 0, x: -48, scale: 0.96 }}
                           animate={{
                             opacity: 1,
-                            y: 0,
-                            transition: { duration: 0.24, ease: ENTER_EASE },
+                            x: 0,
+                            scale: 1,
+                            transition: {
+                              ...SPRING_UNFOLD,
+                              delay: 0.08 + idx * 0.14,
+                            },
                           }}
                           exit={{
                             opacity: 0,
-                            y: -10,
-                            transition: { duration: 0.16, ease: 'easeIn' },
+                            x: -36,
+                            scale: 0.96,
+                            transition: { duration: 0.22, ease: ENTER_EASE },
                           }}
-                          className="h-full w-full"
+                          transition={{ layout: SPRING_UNFOLD }}
+                          className={`relative ${zClass} h-[480px] w-[336px] shrink-0`}
                         >
-                          {renderSlot1Body()}
+                          <div
+                            data-theme={activeCardTheme.id}
+                            className="group zipfy-invoice-card flex h-full w-full flex-col justify-between border p-5"
+                            style={{
+                              ...activeCardTheme.vars,
+                              ...cardBlurStyle,
+                              backgroundColor: 'var(--card-bg)',
+                              borderColor: 'var(--card-border)',
+                              borderRadius: 'var(--card-radius)',
+                              boxShadow: 'var(--card-shadow)',
+                            }}
+                          >
+                            {renderCardHeader(card.meta)}
+                            <div className="min-h-0 flex-1">{card.node}</div>
+                          </div>
                         </motion.div>
-                      </AnimatePresence>
-                    </div>
-                  </>
-                )}
+                      );
+                    })}
+                </AnimatePresence>
               </div>
             </motion.div>
-
-            {/* SLOTS 2–4: Unfold smoothly left-to-right from underneath Step 1 (z-30, z-20, z-10) */}
-            <AnimatePresence mode="popLayout">
-              {isExpanded &&
-                secondaryCards.map((card, idx) => {
-                  const zClass =
-                    idx === 0 ? 'z-30' : idx === 1 ? 'z-20' : 'z-10';
-                  return (
-                    <motion.div
-                      key={card.id}
-                      layout="position"
-                      initial={{ opacity: 0, x: -48, scale: 0.96 }}
-                      animate={{
-                        opacity: 1,
-                        x: 0,
-                        scale: 1,
-                        transition: {
-                          ...SPRING_UNFOLD,
-                          delay: 0.08 + idx * 0.14,
-                        },
-                      }}
-                      exit={{
-                        opacity: 0,
-                        x: -36,
-                        scale: 0.96,
-                        transition: { duration: 0.22, ease: ENTER_EASE },
-                      }}
-                      transition={{ layout: SPRING_UNFOLD }}
-                      className={`relative ${zClass} h-[480px] w-[336px] shrink-0`}
-                    >
-                      <div
-                        data-theme={activeCardTheme.id}
-                        className="group zipfy-invoice-card flex h-full w-full flex-col justify-between border p-5"
-                        style={{
-                          ...activeCardTheme.vars,
-                          ...cardBlurStyle,
-                          backgroundColor: 'var(--card-bg)',
-                          borderColor: 'var(--card-border)',
-                          borderRadius: 'var(--card-radius)',
-                          boxShadow: 'var(--card-shadow)',
-                        }}
-                      >
-                        {renderCardHeader(card.meta)}
-                        <div className="min-h-0 flex-1">{card.node}</div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-            </AnimatePresence>
-          </div>
-        </div>
+          )}
+        </AnimatePresence>
       </LayoutGroup>
 
       {/* Footer — Permanently Light Zipfy Host Style */}

@@ -18,9 +18,13 @@ export type PaymentRailId =
   | 'pix'
   | 'ted';
 
+export type AutoTaxMode = 'control' | 'tax-customer' | 'auto-reserve';
+
 export interface InvoiceFormState {
   sourceCurrency: SourceCurrency;
   sourceAmount: number;
+  autoTaxMode?: AutoTaxMode;
+  taxRate?: number;
   invoiceDate: string;
   dueDate: string;
   repeatInvoice: boolean;
@@ -83,6 +87,8 @@ function round2(n: number): number {
 export function calculateFxSettlement(
   sourceAmount: number,
   sourceCurrency: SourceCurrency,
+  autoTaxMode?: AutoTaxMode,
+  customTaxRate?: number,
 ): FxSettlementBreakdown {
   const safeSource =
     Number.isFinite(sourceAmount) && sourceAmount > 0 ? sourceAmount : 0;
@@ -95,10 +101,20 @@ export function calculateFxSettlement(
 
   const platformFee = round2(settledToBalance * PLATFORM_FEE_RATE);
   const platformConsumption = safeSource > 0 ? PLATFORM_CONSUMPTION_USD : 0;
-  const autoTaxes = round2(settledToBalance * AUTO_TAX_RATE);
+  const effectiveTaxRate =
+    autoTaxMode === 'control'
+      ? 0
+      : typeof customTaxRate === 'number'
+        ? customTaxRate
+        : AUTO_TAX_RATE;
+  const autoTaxes =
+    autoTaxMode === 'tax-customer'
+      ? round2(safeSource * effectiveTaxRate)
+      : round2(settledToBalance * effectiveTaxRate);
 
+  const deductedTaxes = autoTaxMode === 'tax-customer' ? 0 : autoTaxes;
   const totalFees = round2(
-    collectionFee + platformFee + platformConsumption + autoTaxes,
+    collectionFee + platformFee + platformConsumption + deductedTaxes,
   );
   const netConverted = Math.max(0, round2(safeSource - totalFees));
 

@@ -217,12 +217,22 @@ export const Screen1FxCalculator: React.FC<ScreenProps> = ({
     autoTaxes,
     netConverted,
     brlAmount,
-  } = calculateFxSettlement(form.sourceAmount, form.sourceCurrency);
+  } = calculateFxSettlement(
+    form.sourceAmount,
+    form.sourceCurrency,
+    form.autoTaxMode,
+    form.taxRate,
+  );
+
+  const displayClientPays =
+    form.autoTaxMode === 'tax-customer'
+      ? form.sourceAmount + autoTaxes
+      : form.sourceAmount;
 
   // 40ms-tick token scrambles during SQL Decrypt & Contract morph (50ms -> 420ms)
   const morphActive = !isSchema && morphRunId > 0;
   const scrambledSource = useTokenScramble(
-    formatMoney(form.sourceAmount),
+    formatMoney(displayClientPays),
     morphActive,
     340,
     60,
@@ -307,11 +317,14 @@ export const Screen1FxCalculator: React.FC<ScreenProps> = ({
       dividerBefore: false,
     },
     {
-      sym: '−',
+      sym: form.autoTaxMode === 'tax-customer' ? '+' : '−',
       left: `${formatMoney(autoTaxes)} ${form.sourceCurrency}`,
-      right: 'Auto taxes (15%)',
+      right:
+        form.autoTaxMode !== undefined
+          ? 'Auto-tax (customer)'
+          : 'Auto taxes (15%)',
       bold: false,
-      positive: false,
+      positive: form.autoTaxMode === 'tax-customer',
       dividerBefore: false,
     },
     {
